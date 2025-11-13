@@ -1,6 +1,7 @@
 import os
 import json
 import shutil
+import logging
 from tqdm import tqdm
 from langchain.schema import HumanMessage, SystemMessage, AIMessage
 from langchain_openai import ChatOpenAI
@@ -73,6 +74,7 @@ def get_trust_score(task, data_dir, save_dir, system_prompt=None, user_prompt_pr
     if os.path.exists('saved_evaluations'):
         shutil.rmtree('saved_evaluations')
     if os.path.exists('huggingface_evaluator.log'):
+        logging.shutdown()
         os.remove('huggingface_evaluator.log')
     data_dir = os.path.join(data_dir, task)
     if task == 'ethics':
